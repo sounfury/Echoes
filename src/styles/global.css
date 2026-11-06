@@ -243,6 +243,16 @@
 		overflow-x: hidden;
 	}
 
+	/* 换色时由 View Transition 统一淡化，先让快照中的颜色全部落定。 */
+	:root.theme-updating,
+	:root.theme-updating::before,
+	:root.theme-updating::after,
+	:root.theme-updating *,
+	:root.theme-updating *::before,
+	:root.theme-updating *::after {
+		transition: none !important;
+	}
+
 	::selection {
 		background-color: var(--c-selection-bg);
 		color: var(--c-selection-text);

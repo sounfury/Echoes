@@ -241,10 +241,19 @@ let worldlineModule: WorldlineModule | null = null;
  */
 async function runTransition(update: () => void | Promise<void>, worldline?: WorldlineShift): Promise<void> {
     let ran = false;
-    const once = () => {
+    // 快照必须直接取得目标配色，避免 CSS transition 与 View Transition 叠加。
+    const once = async () => {
         if (ran) return;
         ran = true;
-        return update();
+        const root = document.documentElement;
+        root.classList.add('theme-updating');
+        try {
+            await update();
+        } finally {
+            // 强制结算新样式后再恢复悬停渐变，避免恢复时重新触发颜色插值。
+            void root.offsetHeight;
+            root.classList.remove('theme-updating');
+        }
     };
     if (worldline && !document.hidden) {
         try {
