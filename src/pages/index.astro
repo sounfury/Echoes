@@ -16,11 +16,11 @@ const PAGE_SIZE = getSiteConfig().timeline.pageSize;
 ---
 
 <BaseLayout page="home">
-	<main data-ui="main" class="pt-24 pb-20 min-h-screen">
+	<main data-ui="main" class="pt-22 md:pt-24 pb-20 min-h-screen">
 		<!-- System Status Header -->
 		<header
 			data-ui="page-header"
-			class="mb-12 border-b-2 border-ink/10 pb-4"
+			class="mb-7 md:mb-9 border-b-2 border-ink/10 pb-4"
 		>
 			<h1
 				data-ui="page-kicker"
@@ -32,7 +32,7 @@ const PAGE_SIZE = getSiteConfig().timeline.pageSize;
 				data-ui="page-title"
 				data-copy
 				data-ui-default="Transmissions"
-				class="text-4xl font-serif font-bold mt-2"
+				class="text-[2rem] leading-[1.15] md:text-4xl font-serif font-bold mt-2"
 			>Transmissions</p>
 		</header>
 
@@ -40,7 +40,7 @@ const PAGE_SIZE = getSiteConfig().timeline.pageSize;
 		<div
 			id="timeline-container"
 			data-ui="timeline"
-			class="relative border-l border-ink/20 ml-3 md:ml-6 space-y-12"
+			class="relative border-l border-ink/20 ml-2 md:ml-6 space-y-8.5 md:space-y-10"
 			data-page-size={PAGE_SIZE}
 			data-total={sortedPosts.length}
 		>
@@ -63,7 +63,7 @@ const PAGE_SIZE = getSiteConfig().timeline.pageSize;
 		<div
 			id="timeline-footer"
 			data-ui="timeline-footer"
-			class="mt-12 ml-3 md:ml-6 pl-8 md:pl-12 border-l border-dashed border-ink/20"
+			class="mt-8.5 md:mt-10 ml-2 md:ml-6 pl-6 md:pl-12 border-l border-dashed border-ink/20"
 		>
 			{
 				sortedPosts.length > PAGE_SIZE ? (

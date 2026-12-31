@@ -272,8 +272,8 @@ base 层按 `data-mode` 使用 light / dark。主题想要自己的配色时，�
 | `post-card-title` / `post-card-excerpt` | 卡片标题 / 摘要 |
 | `card-body` | 卡片文字内容容器（在封面之上） |
 | `card-cover` / `card-cover-scrim` | 卡片封面（文章有封面图时才有；默认悬停时从右向左划入，铺满卡片）/ 封面上的渐隐遮罩 |
-| `timeline-date` / `post-date` | 桌面端日期容器（默认绝对定位在时间轴左侧，`< md` 隐藏）/ 日期文字 |
-| `card-date` | 卡片内的日期（默认只在 `< md` 显示；想把日期统一放进卡片时隐藏 `timeline-date`、显示它） |
+| `timeline-date` / `post-date` | 桌面端日期容器（默认绝对定位在时间轴左侧，视口宽度小于 `72rem` 时隐藏）/ 日期文字 |
+| `card-date` | 卡片内的日期（默认在视口宽度小于 `72rem` 时与分类同行显示；想把日期统一放进卡片时隐藏 `timeline-date`、显示它） |
 | `category-badge` | 分类徽标（时间轴、归档） |
 | `tag-list` / `tag` | 标签列表 / 单个标签（时间轴、文章页、归档、标签墙） |
 | `timeline-footer` / `load-more` / `timeline-end` | 时间轴底部 / 加载更多按钮 / 结束标识 |
@@ -285,7 +285,7 @@ base 层按 `data-mode` 使用 light / dark。主题想要自己的配色时，�
 | `post-wordcount` | 阅读时间 + 字数（`READ_TIME` 项的值） |
 | `post-soundtrack` | 文章配乐（`music` 字段存在时，点击用全局播放器播放） |
 | `category-link` | 文章页分类链接 |
-| `post-body` | 文章正文容器（Markdown 渲染结果在其中）；其中的图片和 `post-cover-image` 可点击放大（medium-zoom，遮罩色取 `--c-bg`，层级 z-80） |
+| `post-body` | 文章正文容器（Markdown 渲染结果在其中），启用首字下沉时带 `data-drop-cap="true"`；其中的图片和 `post-cover-image` 可点击放大（medium-zoom，遮罩色取 `--c-bg`，层级 z-80） |
 | `post-copyright` | 文章末尾的版权声明（`site.config.yaml` 的 `copyright.enabled` 开启时渲染，位于正文之后、评论区之前） |
 | `post-copyright-item` / `post-copyright-label` | 版权声明单项（`data-field="author|link|license"`）/ 单项小标题 |
 | `post-copyright-link` / `post-copyright-copy` | 本文永久链接 / 复制链接按钮（复制后短暂带 `data-state="active"`，失败为 `data-state="error"`） |

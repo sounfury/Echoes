@@ -166,28 +166,28 @@ const label = "font-mono text-[10px] tracking-widest uppercase opacity-60 mb-3";
         <section>
             <div class={label}>post（与 PostLayout 同结构的静态示例）</div>
             <article data-ui="post" data-ui-variant="mdx" data-category="tech">
-                <header data-ui="post-header" class="mb-12 relative border-t-4 border-ink pt-6">
+                <header data-ui="post-header" class="mb-8 md:mb-12 relative border-t-4 border-ink pt-6">
                     <div data-ui="post-stamp" class="absolute top-0 right-0 bg-ink text-on-ink px-2 py-1 text-xs font-mono font-bold">
                         CONFIDENTIAL
                     </div>
                     <h1 data-ui="post-title" class="text-3xl md:text-5xl font-serif font-black mb-6 leading-tight">
                         主题系统设计笔记
                     </h1>
-                    <div data-ui="post-meta" class="grid grid-cols-2 md:grid-cols-5 gap-4 border-y border-dashed border-line-strong py-4 font-mono text-xs opacity-80">
+                    <div data-ui="post-meta" class="grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-2.5 md:gap-y-4 border-y border-dashed border-line-strong py-3 md:py-4 font-mono text-xs opacity-80">
                         <div>
-                            <span class="block opacity-50 mb-1">CATEGORY</span>
+                            <span class="block opacity-80 tracking-wider mb-1">CATEGORY</span>
                             <a href="#" data-ui="category-link" class="no-underline text-ink/80 font-bold">[TECH]</a>
                         </div>
-                        <div><span class="block opacity-50 mb-1">CREATED</span>2026.10.01</div>
-                        <div><span class="block opacity-50 mb-1">UPDATED</span>2026.10.08</div>
-                        <div><span class="block opacity-50 mb-1">READ_TIME</span>5 MIN</div>
-                        <div>
-                            <span class="block opacity-50 mb-1">TAGS</span>
+                        <div><span class="block opacity-80 tracking-wider mb-1">CREATED</span>2026.10.01</div>
+                        <div><span class="block opacity-80 tracking-wider mb-1">UPDATED</span>2026.10.08</div>
+                        <div><span class="block opacity-80 tracking-wider mb-1">READ_TIME</span>5 MIN</div>
+                        <div class="max-md:col-span-2 max-md:flex max-md:gap-2.5">
+                            <span class="block opacity-80 tracking-wider md:mb-1">TAGS</span>
                             <a href="#" data-ui="tag" class="no-underline text-ink/60">#ASTRO</a>
                         </div>
                     </div>
                 </header>
-                <div data-ui="post-body" class="prose-eva max-w-none text-lg">
+                <div data-ui="post-body" data-drop-cap="true" class="prose-eva">
                     <p>主题对接的是一份接口约定，而不是源码。这一段用来观察首字下沉、正文字体和 <a href="#">链接颜色</a>。</p>
                     <h2 id="section-a">第一节：变量</h2>
                     <p>行内代码 <code>--c-accent</code> 与 <strong>加粗</strong>、<em>斜体</em>。</p>

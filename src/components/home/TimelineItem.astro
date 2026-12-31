@@ -38,19 +38,19 @@ const excerpt = getExcerpt(post.body ?? "");
 <article
     data-ui="timeline-item"
     data-category={category}
-    class="timeline-item relative pl-8 md:pl-12 group cursor-pointer"
+    class="timeline-item relative pl-6 md:pl-12 group cursor-pointer"
     style={`--item-color: ${color};`}
 >
     <!-- Node Circle (精确吸附在时间轴竖线上) -->
     <span
         data-ui="timeline-node"
-        class="absolute left-0 -translate-x-1/2 top-1.5 w-4 h-4 rounded-full border-2 border-[var(--item-color)] transition-all duration-300 z-20 bg-canvas group-hover:bg-[var(--item-color)] group-hover:scale-125"
+        class="absolute left-0 -translate-x-1/2 top-1 size-3.5 md:top-0.5 md:size-4 rounded-full border-2 border-[var(--item-color)] transition-all duration-300 z-20 bg-canvas group-hover:bg-[var(--item-color)] group-hover:scale-125"
         data-node></span>
 
-    <!-- Date Label (桌面端绝对定位在时间轴左侧，防止换行) -->
+    <!-- 仅在时间轴左侧有足够留白时显示外置日期。 -->
     <div
         data-ui="timeline-date"
-        class="hidden md:block md:absolute md:-left-36 md:top-1 md:text-right w-28 whitespace-nowrap"
+        class="hidden min-[72rem]:block absolute -left-36 top-0 text-right w-28 whitespace-nowrap"
     >
         <span
             data-ui="post-date"
@@ -79,25 +79,22 @@ const excerpt = getExcerpt(post.body ?? "");
 
         <!-- Content -->
         <div data-ui="card-body" class="relative z-[1]">
-            <!-- Mobile Date -->
-            <div data-ui="card-date" class="md:hidden font-mono text-xs opacity-60 mb-2">
-                {fullDate}{isUpdated && " ↻"}
-            </div>
-
-            <!-- Category & ID Badge -->
-            <div class="flex items-center gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2.5 mb-1.5">
                 <span
                     data-ui="category-badge"
-                    class="text-[10px] font-mono px-1 py-0.5 text-on-accent bg-[var(--item-color)]"
+                    class="text-[0.6875rem] leading-4 font-mono font-semibold tracking-wide px-1.5 py-0.5 text-on-ink"
                 >
                     {categoryMeta.label}
+                </span>
+                <span data-ui="card-date" class="min-[72rem]:hidden font-mono text-xs opacity-70">
+                    {fullDate}{isUpdated && " ↻"}
                 </span>
             </div>
 
             <!-- Title -->
             <h2
                 data-ui="post-card-title"
-                class="text-2xl md:text-3xl font-serif font-bold mb-3 transition-colors duration-300 group-hover:text-[var(--item-color)]"
+                class="text-[1.375rem] md:text-[1.75rem] leading-[1.35] text-balance font-serif font-bold mb-2 transition-colors duration-300 group-hover:text-[var(--item-color)]"
             >
                 {title}
             </h2>
@@ -105,7 +102,7 @@ const excerpt = getExcerpt(post.body ?? "");
             <!-- Excerpt -->
             {
                 excerpt && (
-                    <p data-ui="post-card-excerpt" class="text-sm md:text-base opacity-70 leading-relaxed font-sans line-clamp-2">
+                    <p data-ui="post-card-excerpt" class="text-[0.9375rem] md:text-base leading-[1.65] md:leading-[1.7] opacity-75 font-sans line-clamp-2 text-pretty">
                         {excerpt}
                     </p>
                 )
@@ -114,9 +111,9 @@ const excerpt = getExcerpt(post.body ?? "");
             <!-- Tags -->
             {
                 tags.length > 0 && (
-                    <div data-ui="tag-list" class="flex flex-wrap gap-2 mt-3">
+                    <div data-ui="tag-list" class="flex flex-wrap gap-x-3 gap-y-1 mt-2 md:mt-2.5">
                         {tags.map((tag: string) => (
-                            <span data-ui="tag" class="text-[10px] font-mono opacity-40 uppercase">
+                            <span data-ui="tag" class="text-xs leading-[1.5] font-mono opacity-65 uppercase wrap-anywhere">
                                 #{tag}
                             </span>
                         ))}
@@ -130,6 +127,21 @@ const excerpt = getExcerpt(post.body ?? "");
 <style>
     /* 组件样式放在 components 层，主题的 @layer skin 可以覆盖（见 src/themes/_contract.md） */
     @layer components {
+        [data-ui="category-badge"] {
+            background-color: color-mix(in srgb, var(--item-color) 70%, var(--c-ink));
+        }
+
+        [data-ui="post-card-title"],
+        [data-ui="post-card-excerpt"] {
+            text-autospace: normal;
+            overflow-wrap: anywhere;
+        }
+
+        [data-ui="post-card-excerpt"] {
+            max-inline-size: 44em;
+            max-inline-size: 44ic;
+        }
+
         .timeline-item:hover [data-node],
         .timeline-item:hover [data-ui="timeline-node"] {
             box-shadow: 0 0 10px var(--item-color);

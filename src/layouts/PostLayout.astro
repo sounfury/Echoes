@@ -82,7 +82,7 @@ const variant = post.filePath?.endsWith(".mdx") ? "mdx" : "md";
             <!-- Dossier Header -->
             <header
                 data-ui="post-header"
-                class="mb-12 relative border-t-4 border-ink pt-6"
+                class="mb-8 md:mb-12 relative border-t-4 border-ink pt-6"
             >
                 <div
                     data-ui="post-stamp"
@@ -126,12 +126,12 @@ const variant = post.filePath?.endsWith(".mdx") ? "mdx" : "md";
                 <div
                     data-ui="post-meta"
                     class:list={[
-                        "grid grid-cols-2 gap-4 border-y border-dashed border-line-strong py-4 font-mono text-xs opacity-80",
+                        "grid grid-cols-2 gap-x-4 gap-y-2.5 md:gap-y-4 border-y border-dashed border-line-strong py-3 md:py-4 font-mono text-xs opacity-80",
                         metaGridColumnsClass,
                     ]}
                 >
                     <div data-ui="post-meta-item" data-field="category">
-                        <span data-ui="post-meta-label" class="block opacity-50 mb-1">CATEGORY</span>
+                        <span data-ui="post-meta-label" class="block opacity-80 tracking-wider mb-1">CATEGORY</span>
                         <a
                             href={`/archive/?category=${encodeURIComponent(category.toLowerCase())}`}
                             data-ui="category-link"
@@ -142,21 +142,21 @@ const variant = post.filePath?.endsWith(".mdx") ? "mdx" : "md";
                         </a>
                     </div>
                     <div data-ui="post-meta-item" data-field="created">
-                        <span data-ui="post-meta-label" class="block opacity-50 mb-1">CREATED</span>
+                        <span data-ui="post-meta-label" class="block opacity-80 tracking-wider mb-1">CREATED</span>
                         {createdDate || "—"}
                     </div>
                     <div data-ui="post-meta-item" data-field="updated">
-                        <span data-ui="post-meta-label" class="block opacity-50 mb-1">UPDATED</span>
+                        <span data-ui="post-meta-label" class="block opacity-80 tracking-wider mb-1">UPDATED</span>
                         {updatedDate || "—"}
                     </div>
                     <div data-ui="post-meta-item" data-field="reading">
-                        <span data-ui="post-meta-label" class="block opacity-50 mb-1">READ_TIME</span>
+                        <span data-ui="post-meta-label" class="block opacity-80 tracking-wider mb-1">READ_TIME</span>
                         <span data-ui="post-wordcount">{readingMinutes}MIN/{articleWordCount}字</span>
                     </div>
                     {
                         shouldShowSoundtrack && (
                             <div data-ui="post-meta-item" data-field="soundtrack">
-                                <span data-ui="post-meta-label" class="block opacity-50 mb-1">SOUNDTRACK</span>
+                                <span data-ui="post-meta-label" class="block opacity-80 tracking-wider mb-1">SOUNDTRACK</span>
                                 <PostSoundtrack
                                     sourceApi={soundtrackSourceApi}
                                     client:load
@@ -164,8 +164,12 @@ const variant = post.filePath?.endsWith(".mdx") ? "mdx" : "md";
                             </div>
                         )
                     }
-                    <div data-ui="post-meta-item" data-field="tags">
-                        <span data-ui="post-meta-label" class="block opacity-50 mb-1">TAGS</span>
+                    <div
+                        data-ui="post-meta-item"
+                        data-field="tags"
+                        class:list={{ "max-md:col-span-2 max-md:flex max-md:gap-2.5": !shouldShowSoundtrack }}
+                    >
+                        <span data-ui="post-meta-label" class="block opacity-80 tracking-wider md:mb-1">TAGS</span>
                         <div class="flex flex-wrap gap-2">
                             {
                                 tags.map((t: string) => (
@@ -185,7 +189,11 @@ const variant = post.filePath?.endsWith(".mdx") ? "mdx" : "md";
             </header>
 
             <!-- Article Content -->
-            <div data-ui="post-body" class="prose-eva max-w-none text-lg">
+            <div
+                data-ui="post-body"
+                data-drop-cap={post.data.dropCap ? "true" : undefined}
+                class="prose-eva"
+            >
                 <slot />
             </div>
             <PostCopyright url={permalinkURL} />

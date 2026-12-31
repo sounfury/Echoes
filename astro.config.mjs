@@ -6,6 +6,7 @@ import react from '@astrojs/react';
 import robotsTxt from 'astro-robots-txt';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import rehypePostTitle from './src/lib/rehypePostTitle';
 import rehypeSplitParagraphs from './src/lib/rehypeSplitParagraphs';
 import { createCssVariablesTheme } from './src/lib/shikiCssVariablesTheme.mjs';
 import themeContract from './integrations/themeContract';
@@ -28,7 +29,7 @@ export default defineConfig({
 		},
 	},
 	markdown: {
-		rehypePlugins: [rehypeSplitParagraphs],
+		rehypePlugins: [rehypePostTitle, rehypeSplitParagraphs],
 		shikiConfig: {
 			/*
 			 * 代码高亮颜色交给 CSS（主题接口约定 2.4）：defaultColor: false 让每个 token 只输出变量

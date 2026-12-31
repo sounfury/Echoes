@@ -992,7 +992,7 @@
 	}
 
 	/* 首字：深红魔导书风格 */
-	[data-ui="post-body"] > p:first-of-type::first-letter {
+	[data-ui="post-body"][data-drop-cap="true"] > p:first-of-type::first-letter {
 		float: left;
 		font-family: var(--font-serif);
 		font-size: 2.6rem;

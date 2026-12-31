@@ -69,7 +69,7 @@ src/content/blog/
 
 ## 写作
 
-- **一级目录就是分类**（如 `tech`、`review`、`life`），更深的目录只用于整理，不影响分类和链接；文章标题直接取文件名。
+- **一级目录就是分类**（如 `tech`、`review`、`life`），更深的目录只用于整理，不影响分类和链接；文章标题直接取文件名。构建时会略过正文开头与文件名相同的纯文本一级标题（忽略空格）。
 - 文章地址为 `/posts/<分类>/<文件名>`。
 - 分类的显示名称、颜色和说明在 `src/config/site.config.yaml` 的 `category` 中配置，未配置的分类使用默认颜色。
 
@@ -80,6 +80,7 @@ frontmatter 字段（定义见 `src/content.config.ts`）：
 创建时间: 2026-09-28            # 时间轴排序依据
 更新时间: 2026-10-03            # 与创建时间不同时显示「已更新」
 published: true                 # 必须显式为 true 才会发布
+dropCap: true                   # 可选，首段首字下沉，默认关闭，适合以汉字开头的文章
 tags: [astro, ci]
 封面图: https://example.com/cover.jpg               # 可选
 music: https://music.163.com/song?id=xxxx           # 可选，网易云单曲链接，作为本文配乐

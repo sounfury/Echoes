@@ -7,17 +7,59 @@
  * 颜色全部走 --c-* 变量；.prose 的颜色变量在 global.css 的 utilities 层（需排在 typography 插件之后）。
  */
 @layer components {
+[data-ui="post-title"],
+.prose-eva :is(h1, h2, h3, h4, h5, h6) {
+    text-wrap: balance;
+    text-autospace: normal;
+    overflow-wrap: anywhere;
+}
+
 .prose-eva {
+    --post-font-size: 1.0625rem;
+    font-size: var(--post-font-size);
+    line-height: 1.75;
+
+    @media (min-width: 48rem) {
+        --post-font-size: 1.125rem;
+        line-height: 1.8;
+    }
+
+    // 标题按正文字号对齐。图片、表格和代码块保留整栏宽度。
+    > :is(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote, .callout) {
+        max-inline-size: calc(40 * var(--post-font-size));
+        margin-inline: auto;
+    }
+
+    > :is(p, ul, ol, blockquote, .callout) {
+        max-inline-size: 40ic;
+    }
+
+    > p:has(img:only-child) {
+        max-inline-size: none;
+    }
+
+    :is(p, li) {
+        text-autospace: normal;
+        text-wrap: pretty;
+        overflow-wrap: anywhere;
+    }
+
+    :is(h1, h2, h3, h4, h5, h6) {
+        line-height: 1.4;
+    }
 
     // 标题 H2
     h2 {
         font-family: 'Noto Serif SC', serif;
         border-left: 4px solid var(--c-accent);
         padding-left: 1rem;
-        margin-top: 2rem;
-        margin-bottom: 1rem;
+        margin-block: 2rem 0.625rem;
         font-size: 1.5rem;
         font-weight: 700;
+
+        @media (min-width: 48rem) {
+            margin-block: 2.5rem 0.75rem;
+        }
     }
 
     // 标题 H3
@@ -52,24 +94,26 @@
 
     // 段落
     p {
-        margin-bottom: 1.5rem;
-        line-height: 1.8;
+        margin-bottom: 1.125rem;
         color: inherit;
         // 兼容作者使用单个换行控制诗句/独白节奏的写法。
         white-space: pre-line;
     }
 
     // 行内代码
-    :not(pre)>code {
-        font-family: 'JetBrains Mono', monospace;
+    :not(pre) > code {
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        text-autospace: no-autospace;
+        overflow-wrap: anywhere;
         background: color-mix(in srgb, var(--c-accent) 10%, transparent);
         color: var(--c-accent);
-        padding: 0.2rem 0.4rem;
+        padding: 0.12em 0.28em;
         border-radius: 2px;
     }
 
     // 首字下沉 (Drop Cap)
-    >p:first-of-type::first-letter {
+    &[data-drop-cap="true"] > p:first-of-type::first-letter {
         float: left;
         font-family: 'Noto Serif SC', serif;
         font-size: 2.25rem;
@@ -85,7 +129,7 @@
         font-style: italic;
         border-left: 4px solid var(--c-accent);
         padding: 1rem 1rem 1rem 2rem;
-        margin: 1.5rem 0;
+        margin-block: 1.5rem;
         background: color-mix(in srgb, var(--c-bg-secondary) 50%, transparent); // 微妙的背景色
         color: var(--c-text-secondary);
         border-radius: 0 4px 4px 0;
@@ -100,7 +144,7 @@
     .astro-code {
         padding: 1rem;
         border-radius: 8px;
-        margin: 1.5rem 0;
+        margin-block: 1.5rem;
         overflow-x: auto;
         font-family: 'JetBrains Mono', monospace;
         font-size: 0.9em;
@@ -161,7 +205,7 @@
     // 列表
     ul,
     ol {
-        margin: 1.5rem 0;
+        margin-block: 1.5rem;
         padding-left: 2rem; // 列表缩进
     }
 
@@ -186,6 +230,11 @@
         margin-bottom: 0.5rem;
         // 列表项内如果存在手动换行，也按正文一致的规则展示。
         white-space: pre-line;
+    }
+
+    // 小节开头的列表、引用和代码沿用标题下方的较小间距。
+    > :is(h2, h3, h4) + :is(ul, ol, pre, blockquote, .callout) {
+        margin-top: 0;
     }
 
     // 表格
@@ -243,13 +292,6 @@
         max-width: 100%;
         height: auto;
         border-radius: 8px;
-    }
-
-    // 图片
-    img {
-        max-width: 100%;
-        height: auto;
-        border-radius: 8px;
         margin: 2rem auto;
         display: block;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -271,7 +313,7 @@
         // 统一管理提示块内容区留白，方便后续微调不同内容类型的缩进。
         --callout-content-padding-x: 1.25rem;
         --callout-list-padding-left: 2.5rem;
-        margin: 1.5em 0;
+        margin-block: 1.5em;
         padding: 0;
         border-radius: 0.5rem;
         background-color: color-mix(in srgb, var(--c-bg-secondary) 80%, transparent);
